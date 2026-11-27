@@ -9,6 +9,11 @@ const PORT = process.env.PORT || 8080;
 // Serve frontend files
 app.use(express.static('public'));
 
+// Redirect homepage to the public HTML file
+app.get('/', (req, res) => {
+    res.redirect('/index.html');
+});
+
 // API 1: Cloud Services
 app.get('/api/services', (req, res) => {
     res.json([
