@@ -1,17 +1,18 @@
 
 const express = require('express');
+const path = require('path');
 
 const app = express();
 
 // Configure server port
 const PORT = process.env.PORT || 8080;
 
-// Serve frontend files
+// Serve frontend files locally
 app.use(express.static('public'));
 
-// Redirect homepage to the public HTML file
+// Homepage route
 app.get('/', (req, res) => {
-    res.redirect('/index.html');
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // API 1: Cloud Services
